@@ -7,11 +7,14 @@ export default function App() {
   const[mensagem, setMensagem] = useState("");
 
   const handleDobrar = () => setContador((prev) => prev * 2);
+  const handleAumentar = () => setContador((prev) => prev + 1);
+  const diminuir = () => setContador(contador -1);
+  const diminuirSeguro = () => contador >0 && setContador (contador -1);
 
 // Lógica da Mensagem
 const handleMensagem = (e) => setMensagem(e.target.value);
 
-const inveerterMensagemLoop = () => {
+const inverterMensagemLoop = () => {
   let textoInvertido = "";
   for (let i =mensagem.length - 1; i >= 0; i--) {
     textoInvertido += mensagem[i];
@@ -21,9 +24,15 @@ const inveerterMensagemLoop = () => {
   return (
     <div>
       <h1>Exercicio useState</h1>
-      <PainelContador contador={contador} onDobrar={handleDobrar}/>
+      <PainelContador 
+      contador={contador} 
+      onDobrar={handleDobrar}
+      onAumentar={handleAumentar}
+      onDiminuir={diminuir}
+      onDiminuirSeguro={diminuirSeguro}
+      />
       <PainelMensagem onAlterarMensagem={handleMensagem} mensagem={mensagem}
-      onInverterLoop={inveerterMensagemLoop}
+      onInverterLoop={inverterMensagemLoop}
       />
     </div>
   )
